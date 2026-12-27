@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View, ViewStyle } from "react-native";
+import { StyleSheet, Switch, View, ViewStyle } from "react-native";
 import * as Application from "expo-application";
 import MyText from "../components/MyText";
 import MyButton from "../components/MyButton";
@@ -7,14 +7,14 @@ import AppDataContext from "../helpers/AppDataContext";
 import * as Sharing from "expo-sharing";
 import * as FileSystem from "expo-file-system";
 import { COLORS } from "../constants";
-import MyIcon from "../components/MyIcon";
 
 interface IProps {
   style?: ViewStyle;
 }
 
 const SettingsView: React.FC<IProps> = ({ style }) => {
-  const { events } = React.useContext(AppDataContext);
+  const { events, sundayFirst, setSundayFirst } =
+    React.useContext(AppDataContext);
 
   const handleExport = async () => {
     const filename = `date-tracker-export-${Date.now()}.json`;
@@ -35,6 +35,14 @@ const SettingsView: React.FC<IProps> = ({ style }) => {
   return (
     <View style={[styles.container, style]}>
       <View style={{ flex: 1 }}>
+        <View style={styles.weekStart}>
+          <MyText style={{ flexShrink: 1 }}>Start week on Sunday</MyText>
+          <Switch
+            accessibilityLabel="Start week on Sunday"
+            value={sundayFirst}
+            onValueChange={setSundayFirst}
+          />
+        </View>
         <MyButton
           onPress={handleExport}
           title="Export events"
@@ -49,6 +57,12 @@ const SettingsView: React.FC<IProps> = ({ style }) => {
 };
 
 const styles = StyleSheet.create({
+  weekStart: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 16,
+  },
   container: {
     padding: 20,
   },

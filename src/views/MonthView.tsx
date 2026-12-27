@@ -13,11 +13,13 @@ function getMonthTitle(year: number, month: number) {
 interface IProps {
   year: number;
   month: number;
+  sundayFirst: boolean;
 }
 
-const MonthView: React.FC<IProps> = ({ year, month }) => {
+const MonthView: React.FC<IProps> = ({ year, month, sundayFirst }) => {
   const title = getMonthTitle(year, month);
-  const offset = new Date(Date.UTC(year, month, 1)).getISODay() - 1;
+  const first = new Date(Date.UTC(year, month, 1));
+  const offset = sundayFirst ? first.getUTCDay() : first.getISODay() - 1;
 
   return (
     <View style={styles.container}>

@@ -14,6 +14,7 @@ SplashScreen.preventAutoHideAsync();
 const db = new AppDatabase();
 
 const AppDataProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
+  const [sundayFirst, setSundayFirst] = React.useState(false);
   const [state, dispatch] = React.useReducer(reducer, initialState);
   const actions = React.useMemo(() => createActions(dispatch), []);
 
@@ -102,7 +103,11 @@ const AppDataProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
     db.init()
       .then(() => db.loadCategories())
       .then(async (categories) => {
-        const categoryId = await AppSettings.getActiveCategory();
+        const [categoryId, firstDayIsSunday] = await Promise.all([
+          AppSettings.getActiveCategory(),
+          AppSettings.getSundayFirst(),
+        ]);
+        setSundayFirst(firstDayIsSunday);
         dispatch({ type: "INITIAL_LOAD", payload: { categories, categoryId } });
       })
       .catch((error) => console.error(error.message))
@@ -120,6 +125,11 @@ const AppDataProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
     <AppDataContext.Provider
       value={{
         ...state,
+        sundayFirst,
+        setSundayFirst: (value) => {
+          setSundayFirst(value);
+          AppSettings.setSundayFirst(value);
+        },
         setReferenceDate: actions.setReferenceDate,
         activateCategory: actions.activateCategory,
         activateLimit: actions.activateLimit,
