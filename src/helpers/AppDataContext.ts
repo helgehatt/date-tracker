@@ -2,6 +2,8 @@ import React from "react";
 import { initialState } from "../reducers/AppDataReducer";
 
 type Context = typeof initialState & {
+  sundayFirst: boolean;
+  setSundayFirst(value: boolean): void;
   setReferenceDate(date: Date): void;
   activateCategory(categoryId: number | null): void;
   activateLimit(limitId: number | null): void;
@@ -18,6 +20,8 @@ type Context = typeof initialState & {
 
 const AppDataContext = React.createContext<Context>({
   ...initialState,
+  sundayFirst: false,
+  setSundayFirst: () => undefined,
   setReferenceDate: () => undefined,
   activateCategory: () => undefined,
   activateLimit: () => undefined,

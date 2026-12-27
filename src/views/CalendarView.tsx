@@ -33,6 +33,7 @@ interface IProps {
 
 const CalendarView: React.FC<IProps> = ({ style }) => {
   const {
+    sundayFirst,
     activeCategoryId,
     events,
     setReferenceDate,
@@ -109,13 +110,11 @@ const CalendarView: React.FC<IProps> = ({ style }) => {
   return (
     <View style={[styles.container, style]}>
       <View style={styles.dayOfWeekContainer}>
-        <MyText style={{ flex: 1, textAlign: "center" }}>M</MyText>
-        <MyText style={{ flex: 1, textAlign: "center" }}>T</MyText>
-        <MyText style={{ flex: 1, textAlign: "center" }}>W</MyText>
-        <MyText style={{ flex: 1, textAlign: "center" }}>T</MyText>
-        <MyText style={{ flex: 1, textAlign: "center" }}>F</MyText>
-        <MyText style={{ flex: 1, textAlign: "center" }}>S</MyText>
-        <MyText style={{ flex: 1, textAlign: "center" }}>S</MyText>
+        {(sundayFirst ? "SMTWTFS" : "MTWTFSS").split("").map((day, index) => (
+          <MyText key={index} style={{ flex: 1, textAlign: "center" }}>
+            {day}
+          </MyText>
+        ))}
       </View>
       <SelectionContext.Provider
         value={{
@@ -130,7 +129,7 @@ const CalendarView: React.FC<IProps> = ({ style }) => {
           style={styles.flatlist}
           data={state.months}
           renderItem={({ item }: { item: Date }) => (
-            <MonthView {...item.getComponents()} />
+            <MonthView {...item.getComponents()} sundayFirst={sundayFirst} />
           )}
           getItemLayout={(_, index) => ({
             length: MONTH_VIEW_HEIGHT,
